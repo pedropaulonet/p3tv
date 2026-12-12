@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout compacto (celular deitado, tela baixa). Na TV vale o de layout-h500dp, sem mudanças. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_gradient"
+    android:fitsSystemWindows="true"
+    android:paddingLeft="18dp" android:paddingRight="18dp"
+    android:paddingTop="12dp" android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="42dp" android:layout_height="42dp"
+            android:src="@drawable/logo_p3tv" android:contentDescription="p3TV" />
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp" android:text="p3TV"
+            android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/settings_title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="23dp" android:text="Configurações"
+            android:textSize="20sp" android:textStyle="bold" android:textColor="#FFD166" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="6dp"
+        android:layout_weight="1" android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="250dp" android:layout_height="match_parent"
+            android:orientation="vertical" android:background="@drawable/panel_bg"
+            android:padding="9dp">
+
+            <TextView
+                android:id="@+id/language_title"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="IDIOMA" android:textSize="16sp"
+                android:textStyle="bold" android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/language_hint"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="↑ ↓ e OK para escolher"
+                android:textSize="10sp" android:textColor="#9DB8D6" />
+
+            <ListView
+                android:id="@+id/language_list"
+                android:layout_width="match_parent" android:layout_height="6dp"
+                android:layout_weight="1"
+                android:divider="@android:color/transparent" android:dividerHeight="6dp"
+                android:listSelector="@android:color/transparent"
+                android:focusable="true"
+                android:nextFocusRight="@+id/playlist_list" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginLeft="13dp"
+            android:orientation="vertical" android:background="@drawable/panel_bg"
+            android:padding="9dp">
+
+            <TextView
+                android:id="@+id/playlists_title"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="LISTAS DE CANAIS" android:textSize="16sp"
+                android:textStyle="bold" android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/playlists_hint"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Só 1 lista fica ativa por vez"
+                android:textSize="10sp" android:textColor="#9DB8D6" />
+
+            <ListView
+                android:id="@+id/playlist_list"
+                android:layout_width="match_parent" android:layout_height="6dp"
+                android:layout_weight="1"
+                android:divider="@android:color/transparent" android:dividerHeight="6dp"
+                android:listSelector="@android:color/transparent"
+                android:focusable="true"
+                android:nextFocusLeft="@+id/language_list"
+                android:nextFocusDown="@+id/add_playlist_button" />
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/add_playlist_button"
+                    android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:text="+ Cadastrar lista" android:textSize="13sp"
+                    android:textColor="#FFFFFF" android:background="@drawable/button_bg"
+                    android:paddingLeft="13dp" android:paddingRight="13dp"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playlist_list" />
+
+                <Button
+                    android:id="@+id/delete_playlist_button"
+                    android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:layout_marginLeft="8dp"
+                    android:text="Excluir lista selecionada" android:textSize="13sp"
+                    android:textColor="#FFFFFF" android:background="@drawable/button_bg"
+                    android:paddingLeft="13dp" android:paddingRight="13dp"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playlist_list" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/settings_footer"
+        android:visibility="gone"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:gravity="center"
+        android:textSize="10sp" android:textColor="#9DB8D6" />
+</LinearLayout>
