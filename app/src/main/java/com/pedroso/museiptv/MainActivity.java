@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     private Button refreshButton;
     private Button favoriteButton;
     private Button settingsButton;
+    private Button guideButton;
     private String lang = "pt";
     private String loadedPlaylistId = null;
 
@@ -91,6 +92,7 @@ public class MainActivity extends Activity {
         refreshButton = findViewById(R.id.refresh_button);
         favoriteButton = findViewById(R.id.favorite_button);
         settingsButton = findViewById(R.id.settings_button);
+        guideButton = findViewById(R.id.guide_button);
 
         channelAdapter = new ChannelAdapter(this, shownChannels, getFavorites());
         channelAdapter.setLang(lang);
@@ -205,6 +207,13 @@ public class MainActivity extends Activity {
             }
         });
 
+        guideButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openGuideSelected();
+            }
+        });
+
         settingsButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -214,6 +223,7 @@ public class MainActivity extends Activity {
 
         applyTexts();
         loadPlaylist(false);
+        checkForUpdate();
     }
 
     /** Aplica o idioma escolhido nas Configurações em todos os textos fixos. */
@@ -222,6 +232,7 @@ public class MainActivity extends Activity {
         favoriteButton.setText(I18n.t(lang, "favorite"));
         refreshButton.setText(I18n.t(lang, "refresh"));
         settingsButton.setText(I18n.t(lang, "settings"));
+        guideButton.setText(I18n.t(lang, "guide"));
         ((TextView) findViewById(R.id.categories_title)).setText(I18n.t(lang, "categories"));
         ((TextView) findViewById(R.id.categories_hint)).setText(I18n.t(lang, "categories_hint"));
         ((TextView) findViewById(R.id.footer_help)).setText(I18n.t(lang, "footer"));
@@ -255,6 +266,10 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_GUIDE || keyCode == KeyEvent.KEYCODE_INFO) {
+            openGuideSelected();
+            return true;
+        }
         if (keyCode == KeyEvent.KEYCODE_MENU) {
             toggleFavoriteSelected();
             return true;
@@ -496,14 +511,109 @@ public class MainActivity extends Activity {
         if (position < 0 || position >= shownChannels.size()) return;
         ArrayList<String> urls = new ArrayList<String>();
         ArrayList<String> names = new ArrayList<String>();
+        ArrayList<String> tvgIds = new ArrayList<String>();
+        ArrayList<String> countries = new ArrayList<String>();
         for (Channel ch : shownChannels) {
             urls.add(ch.url);
             names.add(ch.name);
+            tvgIds.add(ch.tvgId);
+            countries.add(ch.country);
         }
         Intent intent = new Intent(this, PlayerActivity.class);
         intent.putStringArrayListExtra("urls", urls);
         intent.putStringArrayListExtra("names", names);
+        intent.putStringArrayListExtra("tvg_ids", tvgIds);
+        intent.putStringArrayListExtra("countries", countries);
+        intent.putStringArrayListExtra("epg_urls",
+                new ArrayList<String>(PlaylistParser.lastEpgUrls));
         intent.putExtra("pos", position);
         startActivity(intent);
+    }
+
+    /** Guia de programação do canal selecionado, em tela separada. */
+    private void openGuideSelected() {
+        if (selectedChannelPos < 0 || selectedChannelPos >= shownChannels.size()) {
+            Toast.makeText(this, I18n.t(lang, "select_first"), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Channel ch = shownChannels.get(selectedChannelPos);
+        Intent intent = new Intent(this, GuideActivity.class);
+        intent.putExtra("name", ch.name);
+        intent.putExtra("tvg_id", ch.tvgId);
+        intent.putExtra("country", ch.country);
+        intent.putStringArrayListExtra("epg_urls",
+                new ArrayList<String>(PlaylistParser.lastEpgUrls));
+        startActivity(intent);
+    }
+
+    /** Avisa uma vez quando sai versão nova no GitHub. */
+    private void checkForUpdate() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    HttpURLConnection conn = (HttpURLConnection) new URL(
+                            "https://api.github.com/repos/pedropaulonet/p3tv/releases/latest")
+                            .openConnection();
+                    conn.setConnectTimeout(10000);
+                    conn.setReadTimeout(10000);
+                    conn.setRequestProperty("User-Agent", "p3TV/3.3");
+                    if (conn.getResponseCode() != 200) return;
+                    InputStream in = conn.getInputStream();
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    byte[] buffer = new byte[8192];
+                    int n;
+                    while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
+                    in.close();
+                    String json = out.toString("UTF-8");
+                    java.util.regex.Matcher m = java.util.regex.Pattern
+                            .compile("\"tag_name\"\\s*:\\s*\"v?([0-9.]+)\"").matcher(json);
+                    if (!m.find()) return;
+                    final String latest = m.group(1);
+                    String current = getPackageManager()
+                            .getPackageInfo(getPackageName(), 0).versionName;
+                    if (!isNewer(latest, current)) return;
+                    if (latest.equals(prefs.getString("update_notified", ""))) return;
+                    prefs.edit().putString("update_notified", latest).apply();
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            new android.app.AlertDialog.Builder(MainActivity.this)
+                                    .setTitle(I18n.t(lang, "update_title"))
+                                    .setMessage(String.format(
+                                            I18n.t(lang, "update_body"), latest))
+                                    .setPositiveButton(I18n.t(lang, "update_yes"),
+                                            new android.content.DialogInterface.OnClickListener() {
+                                                @Override
+                                                public void onClick(
+                                                        android.content.DialogInterface d,
+                                                        int which) {
+                                                    startActivity(new Intent(Intent.ACTION_VIEW,
+                                                            android.net.Uri.parse(
+                                                            "https://github.com/pedropaulonet/p3tv/releases/latest")));
+                                                }
+                                            })
+                                    .setNegativeButton(I18n.t(lang, "update_later"), null)
+                                    .show();
+                        }
+                    });
+                } catch (Exception ignored) {
+                }
+            }
+        }).start();
+    }
+
+    private boolean isNewer(String latest, String current) {
+        try {
+            String[] a = latest.split("\\.");
+            String[] b = current.split("\\.");
+            for (int i = 0; i < Math.max(a.length, b.length); i++) {
+                int x = i < a.length ? Integer.parseInt(a[i]) : 0;
+                int y = i < b.length ? Integer.parseInt(b[i]) : 0;
+                if (x != y) return x > y;
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
     }
 }
