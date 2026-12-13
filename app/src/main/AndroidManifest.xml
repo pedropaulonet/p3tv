@@ -44,5 +44,11 @@
             android:label="@string/player_title"
             android:screenOrientation="landscape"
             android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity
+            android:name=".GuideActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
     </application>
 </manifest>
