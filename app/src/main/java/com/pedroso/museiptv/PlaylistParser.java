@@ -22,6 +22,10 @@ public class PlaylistParser {
 
     private static final Pattern ATTR = Pattern.compile("([a-zA-Z0-9_-]+)=\"([^\"]*)\"");
 
+    /** Endereços do guia de programação (x-tvg-url) da última lista lida. */
+    public static final java.util.List<String> lastEpgUrls =
+            new ArrayList<String>();
+
     public static List<Channel> parse(InputStream in) throws IOException {
         List<Channel> channels = new ArrayList<Channel>();
         BufferedReader reader = new BufferedReader(new InputStreamReader(in, "UTF-8"));
@@ -29,14 +33,29 @@ public class PlaylistParser {
         String pendingName = null;
         String pendingLogo = "";
         String pendingGroup = "";
+        String pendingTvgId = "";
+        String pendingCountry = "";
         while ((line = reader.readLine()) != null) {
             line = line.trim();
             if (line.isEmpty()) {
                 continue;
             }
-            if (line.startsWith("#EXTINF")) {
+            if (line.startsWith("#EXTM3U")) {
+                lastEpgUrls.clear();
+                Matcher hm = ATTR.matcher(line);
+                while (hm.find()) {
+                    if ("x-tvg-url".equals(hm.group(1)) || "url-tvg".equals(hm.group(1))) {
+                        for (String u : hm.group(2).split(",")) {
+                            u = u.trim();
+                            if (u.startsWith("http")) lastEpgUrls.add(u);
+                        }
+                    }
+                }
+            } else if (line.startsWith("#EXTINF")) {
                 pendingLogo = "";
                 pendingGroup = "";
+                pendingTvgId = "";
+                pendingCountry = "";
                 pendingName = parseName(line);
                 Matcher m = ATTR.matcher(line);
                 while (m.find()) {
@@ -46,17 +65,24 @@ public class PlaylistParser {
                         pendingLogo = value;
                     } else if ("group-title".equals(key)) {
                         pendingGroup = value;
+                    } else if ("tvg-id".equals(key)) {
+                        pendingTvgId = value;
+                    } else if ("tvg-country".equals(key)) {
+                        pendingCountry = value;
                     }
                 }
             } else if (!line.startsWith("#")) {
                 // Linha de endereço do stream, logo após o #EXTINF.
                 if (pendingName != null && isPlayableUrl(line)) {
                     channels.add(new Channel(pendingName, pendingLogo,
-                            pendingGroup.isEmpty() ? "General" : pendingGroup, line));
+                            pendingGroup.isEmpty() ? "General" : pendingGroup, line,
+                            pendingTvgId, pendingCountry));
                 }
                 pendingName = null;
                 pendingLogo = "";
                 pendingGroup = "";
+                pendingTvgId = "";
+                pendingCountry = "";
             }
             // Outras linhas começadas com # são ignoradas.
         }
