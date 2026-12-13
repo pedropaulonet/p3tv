@@ -37,12 +37,12 @@ rm -rf build && mkdir -p build/compiled_res build/gen build/classes build/dex
   -A app/src/main/assets \
   --java build/gen \
   --min-sdk-version 21 --target-sdk-version 35 \
-  --version-code 5 --version-name 3.2 \
+  --version-code 6 --version-name 3.3 \
   build/compiled_res.zip
 
 find app/src/main/java build/gen -name '*.java' > build/sources.txt
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" \
-  -d build/classes @build/sources.txt 2>&1 | grep -v 'bootstrap class path' || true
+  -d build/classes @build/sources.txt
 
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 21 --output build/dex \
   $(find build/classes -name '*.class')
