@@ -22,11 +22,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Instalar Android SDK (API 35)
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar plataforma e build-tools
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      # O runner ubuntu-latest já traz o Android SDK instalado.
+      # Só aceita as licenças e garante a plataforma/build-tools 35.
+      - name: Preparar Android SDK (API 35)
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          fi
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       # Assinatura: se o segredo KEYSTORE_BASE64 existir, usa a chave
       # oficial do app (atualiza por cima das versões anteriores).
