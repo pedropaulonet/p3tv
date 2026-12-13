@@ -63,7 +63,7 @@ public class I18n {
         put("favorites", "Favoritos", "Favorites", "Favoritos");
         put("all_channels", "Todos os canais", "All channels", "Todos los canales");
         // Player
-        put("player_hint", "↑ ↓ trocar de canal  •  ← → ajustar/preencher  •  OK pausar  •  Voltar sair",
+        put("player_hint", "↑ ↓ canal  •  ← → ajustar/preencher  •  OK pausar  •  Menu timer  •  Guia programação  •  Voltar sair",
                 "↑ ↓ change channel  •  ← → fit/fill  •  OK pause  •  Back exit",
                 "↑ ↓ cambiar de canal  •  ← → ajustar/llenar  •  OK pausar  •  Atrás salir");
         put("paused", "Pausado", "Paused", "Pausado");
@@ -109,6 +109,59 @@ public class I18n {
                 "Atrás  vuelve a los canales  •  los cambios se aplican al instante");
         put("default_tag", "padrão", "default", "predeterminada");
         put("custom_tag", "cadastrada por você", "added by you", "añadida por ti");
+        put("guide", "📅 Guia", "📅 Guide", "📅 Guía");
+        put("guide_title", "Guia de programação", "Program guide", "Guía de programación");
+        put("guide_loading", "Carregando a programação…", "Loading the guide…",
+                "Cargando la guía…");
+        put("guide_none", "Não encontrei a programação deste canal no guia.\nNem todos os canais têm guia disponível.",
+                "No guide found for this channel.\nNot every channel has a guide.",
+                "No se encontró la guía de este canal.\nNo todos los canales tienen guía.");
+        put("guide_error", "Não consegui baixar o guia de programação. Verifique a internet e tente de novo.",
+                "Could not download the program guide. Check the internet and try again.",
+                "No se pudo descargar la guía. Revisa internet e inténtalo de nuevo.");
+        put("guide_now", "AGORA", "NOW", "AHORA");
+        put("guide_footer", "↑ ↓  ver a programação  •  Voltar  retorna",
+                "↑ ↓  browse the guide  •  Back  returns",
+                "↑ ↓  ver la guía  •  Atrás  vuelve");
+        put("reconnecting", "Reconectando… tentativa %d de %d",
+                "Reconnecting… attempt %d of %d", "Reconectando… intento %d de %d");
+        put("err_offline", "Sem conexão com a internet no aparelho.",
+                "No internet connection on the device.",
+                "Sin conexión a internet en el dispositivo.");
+        put("err_dns", "Não consegui encontrar o servidor do canal (endereço não resolve).",
+                "Could not find the channel server (address does not resolve).",
+                "No se encontró el servidor del canal (la dirección no resuelve).");
+        put("err_timeout", "O servidor do canal demorou demais para responder.",
+                "The channel server took too long to answer.",
+                "El servidor del canal tardó demasiado en responder.");
+        put("err_http", "O servidor do canal recusou o acesso (erro %d).",
+                "The channel server refused access (error %d).",
+                "El servidor del canal rechazó el acceso (error %d).");
+        put("err_gone", "Este canal saiu do ar no servidor (erro %d).",
+                "This channel is gone from the server (error %d).",
+                "Este canal ya no está en el servidor (error %d).");
+        put("err_ssl", "Problema de segurança (certificado) no servidor do canal.",
+                "Security (certificate) problem on the channel server.",
+                "Problema de seguridad (certificado) en el servidor del canal.");
+        put("err_format", "O canal respondeu, mas o formato do vídeo não é compatível com o aparelho.",
+                "The channel answered, but its video format is not compatible with this device.",
+                "El canal respondió, pero el formato de video no es compatible con el dispositivo.");
+        put("err_unknown", "O canal não respondeu como esperado.",
+                "The channel did not answer as expected.",
+                "El canal no respondió como se esperaba.");
+        put("sleep_off", "Timer desligado", "Sleep timer off", "Temporizador apagado");
+        put("sleep_set", "Vai desligar em %d minutos (Menu muda o timer)",
+                "Will turn off in %d minutes (Menu changes the timer)",
+                "Se apagará en %d minutos (Menú cambia el temporizador)");
+        put("sleep_hint", "Menu: timer para desligar", "Menu: sleep timer",
+                "Menú: temporizador");
+        put("update_title", "Versão nova do p3TV!", "New p3TV version!",
+                "¡Nueva versión de p3TV!");
+        put("update_body", "Saiu a versão %s. Quer baixar agora?",
+                "Version %s is out. Download it now?",
+                "Salió la versión %s. ¿Descargarla ahora?");
+        put("update_yes", "Baixar", "Download", "Descargar");
+        put("update_later", "Depois", "Later", "Después");
     }
 
     public static String lang(Context ctx) {
