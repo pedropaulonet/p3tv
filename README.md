@@ -29,7 +29,12 @@ e instale:
   sem internet, usa a última cópia salva no aparelho.
 - **Vídeo sem cortar**: o player ajusta o quadro inteiro na tela;
   **← →** durante o vídeo alterna ajustar/preencher.
-- Busca, favoritos (botão Menu) e layout compacto no celular.
+- Busca, favoritos e layout compacto no celular.
+- **Guia de programação** em tela separada (botão 📅 Guia): o que está
+  passando agora e depois no canal selecionado.
+- **Reconecta sozinho** se o canal cair e, se não der, explica o motivo.
+- **Timer para desligar** no player (botão Menu: 15/30/60/90 min).
+- Avisa quando sai **versão nova** aqui no GitHub.
 
 ## Controle remoto
 
@@ -40,7 +45,8 @@ e instale:
 | OK | Assistir / pausar |
 | ↑ ↓ no player | Canal anterior / próximo |
 | ← → no player | Ajustar (sem cortar) / preencher |
-| Menu | Favoritar |
+| Menu | Favoritar (na lista) / timer para desligar (no player) |
+| Guia | Programação do canal selecionado |
 | Voltar | Voltar / sair do player |
 
 ## Compilar
