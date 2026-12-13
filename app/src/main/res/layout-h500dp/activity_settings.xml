@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_gradient"
+    android:fitsSystemWindows="true"
+    android:paddingLeft="28dp" android:paddingRight="28dp"
+    android:paddingTop="18dp" android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="64dp" android:layout_height="64dp"
+            android:src="@drawable/logo_p3tv" android:contentDescription="p3TV" />
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp" android:text="p3TV"
+            android:textSize="40sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/settings_title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp" android:text="Configurações"
+            android:textSize="30sp" android:textStyle="bold" android:textColor="#FFD166" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="380dp" android:layout_height="match_parent"
+            android:orientation="vertical" android:background="@drawable/panel_bg"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/language_title"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="IDIOMA" android:textSize="24sp"
+                android:textStyle="bold" android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/language_hint"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="↑ ↓ e OK para escolher"
+                android:textSize="15sp" android:textColor="#9DB8D6" />
+
+            <ListView
+                android:id="@+id/language_list"
+                android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="@android:color/transparent" android:dividerHeight="7dp"
+                android:listSelector="@android:color/transparent"
+                android:focusable="true"
+                android:nextFocusRight="@+id/playlist_list" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginLeft="20dp"
+            android:orientation="vertical" android:background="@drawable/panel_bg"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/playlists_title"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="LISTAS DE CANAIS" android:textSize="24sp"
+                android:textStyle="bold" android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/playlists_hint"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="Só 1 lista fica ativa por vez"
+                android:textSize="15sp" android:textColor="#9DB8D6" />
+
+            <ListView
+                android:id="@+id/playlist_list"
+                android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="@android:color/transparent" android:dividerHeight="7dp"
+                android:listSelector="@android:color/transparent"
+                android:focusable="true"
+                android:nextFocusLeft="@+id/language_list"
+                android:nextFocusDown="@+id/add_playlist_button" />
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/add_playlist_button"
+                    android:layout_width="wrap_content" android:layout_height="54dp"
+                    android:text="+ Cadastrar lista" android:textSize="17sp"
+                    android:textColor="#FFFFFF" android:background="@drawable/button_bg"
+                    android:paddingLeft="20dp" android:paddingRight="20dp"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playlist_list" />
+
+                <Button
+                    android:id="@+id/delete_playlist_button"
+                    android:layout_width="wrap_content" android:layout_height="54dp"
+                    android:layout_marginLeft="12dp"
+                    android:text="Excluir lista selecionada" android:textSize="17sp"
+                    android:textColor="#FFFFFF" android:background="@drawable/button_bg"
+                    android:paddingLeft="20dp" android:paddingRight="20dp"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playlist_list" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/settings_footer"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:gravity="center"
+        android:textSize="16sp" android:textColor="#9DB8D6" />
+</LinearLayout>
