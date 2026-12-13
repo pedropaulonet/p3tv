@@ -1,0 +1,36 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 35
+
+    defaultConfig {
+        applicationId "com.pedroso.museiptv"
+        minSdkVersion 21
+        targetSdkVersion 35
+        versionCode 5
+        versionName "3.2"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // Sem splits de ABI: um único APK universal. O app é só Java + recursos,
+    // sem bibliotecas nativas, então o mesmo APK roda em armeabi-v7a
+    // (Fire Stick antigo) e em arm64-v8a.
+}
+
+dependencies {
+    // Sem dependências externas: só o framework Android.
+    // O player usa VideoView/MediaPlayer nativo, que já toca HLS (.m3u8).
+}
