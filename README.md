@@ -35,6 +35,9 @@ e instale:
 - **Reconecta sozinho** se o canal cair e, se não der, explica o motivo.
 - **Timer para desligar** no player (botão Menu: 15/30/60/90 min).
 - Avisa quando sai **versão nova** aqui no GitHub.
+- Menu de cima com **ícones** (📅 Guia, ★ Favoritar, ↻ Atualizar,
+  ⚙ Configurações) e botão **ℹ Sobre** com a versão e o endereço
+  deste repositório: github.com/pedropaulonet/p3tv
 
 ## Controle remoto
 

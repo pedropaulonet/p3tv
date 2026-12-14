@@ -23,8 +23,14 @@ public class I18n {
     static {
         put("search_hint", "Buscar canal…", "Search channel…", "Buscar canal…");
         put("favorite", "★ Favoritar", "★ Favorite", "★ Favorito");
-        put("refresh", "Atualizar", "Refresh", "Actualizar");
-        put("settings", "Configurações", "Settings", "Ajustes");
+        put("refresh", "↻ Atualizar", "↻ Refresh", "↻ Actualizar");
+        put("settings", "⚙ Configurações", "⚙ Settings", "⚙ Ajustes");
+        put("about", "ℹ Sobre", "ℹ About", "ℹ Acerca de");
+        put("about_title", "ℹ Sobre o p3TV", "ℹ About p3TV", "ℹ Acerca de p3TV");
+        put("about_body", "p3TV — versão %s\n\nDesenvolvedor: Pedro Paulo\n\nCódigo-fonte e versões novas no GitHub:\ngithub.com/pedropaulonet/p3tv\n\nLicença MIT — gratuito e de código aberto.",
+                "p3TV — version %s\n\nDeveloper: Pedro Paulo\n\nSource code and new versions on GitHub:\ngithub.com/pedropaulonet/p3tv\n\nMIT License — free and open source.",
+                "p3TV — versión %s\n\nDesarrollador: Pedro Paulo\n\nCódigo fuente y versiones nuevas en GitHub:\ngithub.com/pedropaulonet/p3tv\n\nLicencia MIT — gratuito y de código abierto.");
+        put("about_close", "Fechar", "Close", "Cerrar");
         put("categories", "CATEGORIAS", "CATEGORIES", "CATEGORÍAS");
         put("categories_hint", "Use ↑ ↓ para escolher  •  → para ver os canais",
                 "Use ↑ ↓ to choose  •  → to see channels",

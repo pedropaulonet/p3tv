@@ -51,7 +51,7 @@
             android:background="@drawable/search_bg"
             android:paddingLeft="20dp" android:paddingRight="20dp"
             android:singleLine="true" android:imeOptions="actionSearch"
-            android:nextFocusRight="@+id/favorite_button"
+            android:nextFocusRight="@+id/guide_button"
             android:nextFocusDown="@+id/category_list" />
 
 
@@ -87,7 +87,19 @@
             android:id="@+id/settings_button"
             android:layout_width="wrap_content" android:layout_height="54dp"
             android:layout_marginLeft="10dp"
-            android:text="Configurações" android:textSize="17sp"
+            android:text="⚙ Configurações" android:textSize="17sp"
+            android:textColor="#FFFFFF" android:background="@drawable/button_bg"
+            android:paddingLeft="20dp" android:paddingRight="20dp"
+            android:focusable="true" android:singleLine="true"
+            android:nextFocusRight="@+id/about_button"
+            android:nextFocusDown="@+id/channel_list" />
+
+        <Button
+            android:id="@+id/about_button"
+            android:layout_width="wrap_content" android:layout_height="54dp"
+            android:layout_marginLeft="10dp"
+            android:text="ℹ Sobre" android:textSize="17sp"
+            android:contentDescription="Sobre o p3TV"
             android:textColor="#FFFFFF" android:background="@drawable/button_bg"
             android:paddingLeft="20dp" android:paddingRight="20dp"
             android:focusable="true" android:singleLine="true"

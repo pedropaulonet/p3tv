@@ -171,7 +171,7 @@ public class GuideActivity extends Activity {
             conn = (HttpURLConnection) new URL(address).openConnection();
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(60000);
-            conn.setRequestProperty("User-Agent", "p3TV/3.3");
+            conn.setRequestProperty("User-Agent", "p3TV/3.4");
             conn.connect();
             if (conn.getResponseCode() != 200) {
                 throw new RuntimeException("HTTP " + conn.getResponseCode());

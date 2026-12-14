@@ -244,7 +244,7 @@ public class PlayerActivity extends Activity {
             conn = (HttpURLConnection) new URL(address).openConnection();
             conn.setConnectTimeout(8000);
             conn.setReadTimeout(8000);
-            conn.setRequestProperty("User-Agent", "p3TV/3.3");
+            conn.setRequestProperty("User-Agent", "p3TV/3.4");
             conn.setRequestProperty("Range", "bytes=0-1023");
             int code = conn.getResponseCode();
             if (code == 401 || code == 403) {

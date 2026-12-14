@@ -3,7 +3,7 @@
     <string name="app_name">p3TV</string>
     <string name="player_title">Assistindo</string>
     <string name="search_hint">Buscar canal…</string>
-    <string name="refresh_button">Atualizar</string>
+    <string name="refresh_button">↻ Atualizar</string>
     <string name="favorite_button">★ Favoritar</string>
     <string name="loading">Carregando canais…</string>
     <string name="channel_unavailable">Canal indisponível no momento.</string>

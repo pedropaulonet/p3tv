@@ -1,6 +1,7 @@
 package com.pedroso.museiptv;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -57,6 +58,7 @@ public class MainActivity extends Activity {
     private Button favoriteButton;
     private Button settingsButton;
     private Button guideButton;
+    private Button aboutButton;
     private String lang = "pt";
     private String loadedPlaylistId = null;
 
@@ -93,6 +95,7 @@ public class MainActivity extends Activity {
         favoriteButton = findViewById(R.id.favorite_button);
         settingsButton = findViewById(R.id.settings_button);
         guideButton = findViewById(R.id.guide_button);
+        aboutButton = findViewById(R.id.about_button);
 
         channelAdapter = new ChannelAdapter(this, shownChannels, getFavorites());
         channelAdapter.setLang(lang);
@@ -221,9 +224,31 @@ public class MainActivity extends Activity {
             }
         });
 
+        aboutButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showAbout();
+            }
+        });
+
         applyTexts();
         loadPlaylist(false);
         checkForUpdate();
+    }
+
+    /** Tela "Sobre": versão, desenvolvedor e endereço do GitHub. Fecha com Voltar ou OK. */
+    private void showAbout() {
+        String version = "3.4";
+        try {
+            version = getPackageManager()
+                    .getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(I18n.t(lang, "about_title"))
+                .setMessage(String.format(I18n.t(lang, "about_body"), version))
+                .setPositiveButton(I18n.t(lang, "about_close"), null)
+                .show();
     }
 
     /** Aplica o idioma escolhido nas Configurações em todos os textos fixos. */
@@ -233,6 +258,8 @@ public class MainActivity extends Activity {
         refreshButton.setText(I18n.t(lang, "refresh"));
         settingsButton.setText(I18n.t(lang, "settings"));
         guideButton.setText(I18n.t(lang, "guide"));
+        aboutButton.setText(I18n.t(lang, "about"));
+        aboutButton.setContentDescription(I18n.t(lang, "about_title"));
         ((TextView) findViewById(R.id.categories_title)).setText(I18n.t(lang, "categories"));
         ((TextView) findViewById(R.id.categories_hint)).setText(I18n.t(lang, "categories_hint"));
         ((TextView) findViewById(R.id.footer_help)).setText(I18n.t(lang, "footer"));
@@ -557,7 +584,7 @@ public class MainActivity extends Activity {
                             .openConnection();
                     conn.setConnectTimeout(10000);
                     conn.setReadTimeout(10000);
-                    conn.setRequestProperty("User-Agent", "p3TV/3.3");
+                    conn.setRequestProperty("User-Agent", "p3TV/3.4");
                     if (conn.getResponseCode() != 200) return;
                     InputStream in = conn.getInputStream();
                     ByteArrayOutputStream out = new ByteArrayOutputStream();

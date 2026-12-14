@@ -37,7 +37,7 @@ rm -rf build && mkdir -p build/compiled_res build/gen build/classes build/dex
   -A app/src/main/assets \
   --java build/gen \
   --min-sdk-version 21 --target-sdk-version 35 \
-  --version-code 6 --version-name 3.3 \
+  --version-code 7 --version-name 3.4 \
   build/compiled_res.zip
 
 find app/src/main/java build/gen -name '*.java' > build/sources.txt
