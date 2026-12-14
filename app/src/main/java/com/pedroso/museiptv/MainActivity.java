@@ -254,11 +254,17 @@ public class MainActivity extends Activity {
     /** Aplica o idioma escolhido nas Configurações em todos os textos fixos. */
     private void applyTexts() {
         searchBox.setHint(I18n.t(lang, "search_hint"));
+        // Menu de cima só com ícones (sem texto), na TV e no celular;
+        // o nome de cada botão fica no contentDescription (acessibilidade).
         favoriteButton.setText(I18n.t(lang, "favorite"));
         refreshButton.setText(I18n.t(lang, "refresh"));
         settingsButton.setText(I18n.t(lang, "settings"));
         guideButton.setText(I18n.t(lang, "guide"));
         aboutButton.setText(I18n.t(lang, "about"));
+        favoriteButton.setContentDescription(I18n.t(lang, "favorite_name"));
+        refreshButton.setContentDescription(I18n.t(lang, "refresh_name"));
+        settingsButton.setContentDescription(I18n.t(lang, "settings_name"));
+        guideButton.setContentDescription(I18n.t(lang, "guide_name"));
         aboutButton.setContentDescription(I18n.t(lang, "about_title"));
         ((TextView) findViewById(R.id.categories_title)).setText(I18n.t(lang, "categories"));
         ((TextView) findViewById(R.id.categories_hint)).setText(I18n.t(lang, "categories_hint"));

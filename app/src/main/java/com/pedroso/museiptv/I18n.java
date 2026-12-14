@@ -22,10 +22,13 @@ public class I18n {
 
     static {
         put("search_hint", "Buscar canal…", "Search channel…", "Buscar canal…");
-        put("favorite", "★ Favoritar", "★ Favorite", "★ Favorito");
-        put("refresh", "↻ Atualizar", "↻ Refresh", "↻ Actualizar");
-        put("settings", "⚙ Configurações", "⚙ Settings", "⚙ Ajustes");
-        put("about", "ℹ Sobre", "ℹ About", "ℹ Acerca de");
+        put("favorite", "★", "★", "★");
+        put("favorite_name", "Favoritar", "Favorite", "Favorito");
+        put("refresh", "↻", "↻", "↻");
+        put("refresh_name", "Atualizar", "Refresh", "Actualizar");
+        put("settings", "⚙", "⚙", "⚙");
+        put("settings_name", "Configurações", "Settings", "Ajustes");
+        put("about", "ℹ", "ℹ", "ℹ");
         put("about_title", "ℹ Sobre o p3TV", "ℹ About p3TV", "ℹ Acerca de p3TV");
         put("about_body", "p3TV — versão %s\n\nDesenvolvedor: Pedro Paulo\n\nCódigo-fonte e versões novas no GitHub:\ngithub.com/pedropaulonet/p3tv\n\nLicença MIT — gratuito e de código aberto.",
                 "p3TV — version %s\n\nDeveloper: Pedro Paulo\n\nSource code and new versions on GitHub:\ngithub.com/pedropaulonet/p3tv\n\nMIT License — free and open source.",
@@ -115,7 +118,8 @@ public class I18n {
                 "Atrás  vuelve a los canales  •  los cambios se aplican al instante");
         put("default_tag", "padrão", "default", "predeterminada");
         put("custom_tag", "cadastrada por você", "added by you", "añadida por ti");
-        put("guide", "📅 Guia", "📅 Guide", "📅 Guía");
+        put("guide", "📅", "📅", "📅");
+        put("guide_name", "Guia de programação", "Program guide", "Guía de programación");
         put("guide_title", "Guia de programação", "Program guide", "Guía de programación");
         put("guide_loading", "Carregando a programação…", "Loading the guide…",
                 "Cargando la guía…");
